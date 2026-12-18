@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     try {
       await (prisma as any).candidateAccount.update({
         where: { id: candidateId },
-        data: { photoPath: uploaded.storagePath, photoUrl: uploaded.publicUrl },
+        data: { photoPath: uploaded.storagePath, photoUrl: uploaded.signedUrl },
       });
     } catch (error) {
       await deleteStorageObject('avatars', uploaded.storagePath).catch((cleanupError) => {
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
       await deleteStorageObject('avatars', account.photoPath);
     }
 
-    return NextResponse.json({ url: uploaded.publicUrl, photoPath: uploaded.storagePath });
+    return NextResponse.json({ url: uploaded.signedUrl, photoPath: uploaded.storagePath });
   } catch (error) {
     console.error('Upload error:', error);
     return NextResponse.json({ error: 'Upload failed' }, { status: 500 });

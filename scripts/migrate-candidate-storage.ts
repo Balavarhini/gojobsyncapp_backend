@@ -4,10 +4,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { prisma } from '@/lib/db';
 import {
+  createSignedAvatarUrl,
+  createSignedResumeUrl,
   deletePdfFromSupabaseStorage,
   deleteStorageObject,
   downloadPdfFromSupabaseStorage,
-  getPublicAvatarUrl,
   isSupabaseStorageConfigured,
   uploadAvatarToSupabaseStorage,
   uploadPdfToSupabaseStorage,
@@ -79,7 +80,7 @@ async function migratePhotos(accounts: any[]) {
       uploadedPath = uploaded.storagePath;
       await (prisma as any).candidateAccount.update({
         where: { id: account.id },
-        data: { photoPath: uploaded.storagePath, photoUrl: uploaded.publicUrl },
+        data: { photoPath: uploaded.storagePath, photoUrl: uploaded.signedUrl },
       });
       uploadedPath = null;
       if (account.photoPath && account.photoPath !== uploaded.storagePath) {
@@ -101,7 +102,7 @@ async function migratePhotos(accounts: any[]) {
         where: { id: account.id },
         data: {
           photoUrl: isStoragePath(account.photoPath, 'avatars', account.id)
-            ? getPublicAvatarUrl(account.photoPath)
+            ? await createSignedAvatarUrl(account.photoPath)
             : null,
         },
       });
@@ -254,6 +255,7 @@ async function migrateResumes(accounts: any[], resumeRows: any[]) {
           where: { candidateAccountId: account.id, id: { not: record.id } },
         });
       }
+      const signedResumeUrl = await createSignedResumeUrl(uploaded.storageKey);
       await tx.candidateAccount.update({
         where: { id: account.id },
         data: {
@@ -261,13 +263,13 @@ async function migrateResumes(accounts: any[], resumeRows: any[]) {
           resumeFileName: fileName,
           resumeSize: pdf!.byteLength,
           resumeUploadedAt: uploadedAt,
-          resumeUrl: uploaded.publicOrApiUrl,
+          resumeUrl: signedResumeUrl,
         },
       });
       if (account.email) {
         await tx.candidate.updateMany({
           where: { email: account.email },
-          data: { resumeUrl: uploaded.publicOrApiUrl },
+          data: { resumeUrl: signedResumeUrl },
         });
       }
     });

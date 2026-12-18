@@ -98,7 +98,7 @@ export async function grantOrExtendEntitlement(params: {
       hasHrContactPackage: plan.unlocks.hrContacts,
       ...(plan.limits.hrContacts > 0 ? { hrContactUnlocksLeft: { increment: plan.limits.hrContacts } } : {}),
     },
-  }).catch(() => {});
+  }).catch(() => { });
 
   const created = await prisma.$queryRaw<UserEntitlementRow[]>`
     SELECT * FROM "user_entitlements" WHERE "id" = ${id} LIMIT 1
@@ -125,7 +125,7 @@ export async function getUserEntitlements(userId: string): Promise<ResolvedUserE
     LIMIT 5
   `.catch(() => []);
 
-  let activeRow = rows[0] || null;
+  let activeRow: UserEntitlementRow | null = rows[0] || null;
 
   // Fallback sync from active web CandidateSubscription if user_entitlements is empty
   if (!activeRow) {

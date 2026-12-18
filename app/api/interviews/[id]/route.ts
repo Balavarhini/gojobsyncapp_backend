@@ -17,9 +17,9 @@ export async function GET(_request: NextRequest, { params }: RouteParams) {
     if (!interview) return NextResponse.json({ error: 'Interview not found' }, { status: 404 });
     return NextResponse.json({
       ...interview,
-      candidateName: interview.candidate.name,
+      candidateName: interview.candidate?.name ?? null,
       requirementTitle: interview.requirement.title,
-      interviewerName: interview.interviewer.name,
+      interviewerName: interview.interviewer?.name ?? null,
     });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to fetch interview' }, { status: 500 });
@@ -51,14 +51,14 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
     });
 
     // If completed, update candidate status
-    if (data.status === 'completed') {
+    if (data.status === 'completed' && interview.candidateId) {
       await prisma.candidate.update({
         where: { id: interview.candidateId },
         data: { status: 'interviewed' },
       });
     }
     // If recommendation is select, update candidate
-    if (data.recommendation === 'select') {
+    if (data.recommendation === 'select' && interview.candidateId) {
       await prisma.candidate.update({
         where: { id: interview.candidateId },
         data: { status: 'selected' },
@@ -67,9 +67,9 @@ export async function PUT(request: NextRequest, { params }: RouteParams) {
 
     return NextResponse.json({
       ...interview,
-      candidateName: interview.candidate.name,
+      candidateName: interview.candidate?.name ?? null,
       requirementTitle: interview.requirement.title,
-      interviewerName: interview.interviewer.name,
+      interviewerName: interview.interviewer?.name ?? null,
     });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to update interview' }, { status: 500 });

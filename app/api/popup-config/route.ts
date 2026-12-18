@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { verifyUserAuth } from '@/lib/auth';
 
-export const DEFAULT_LOCATIONS = [
+const DEFAULT_LOCATIONS = [
   {
     id: 'loc-chennai',
     city: 'Chennai',
@@ -73,7 +73,7 @@ async function ensureColumnsOnce() {
       'ALTER TABLE "SitePopupConfig" ADD COLUMN IF NOT EXISTS "megaJobFairEmployerActive" BOOLEAN DEFAULT true'
     );
     hasEnsuredColumns = true;
-  } catch {}
+  } catch { }
 }
 
 export async function GET() {
@@ -99,7 +99,7 @@ export async function GET() {
         if (Array.isArray(arr) && arr.length > 0) {
           parsedLocations = arr;
         }
-      } catch {}
+      } catch { }
     }
 
     const sanitizedConfig = config ? { ...config } : {};
@@ -191,16 +191,16 @@ export async function POST(req: NextRequest) {
       typeof megaJobFairFee === 'number'
         ? megaJobFairFee
         : megaJobFairFee !== undefined && megaJobFairFee !== null && megaJobFairFee !== ''
-        ? parseFloat(megaJobFairFee)
-        : 99.0;
+          ? parseFloat(megaJobFairFee)
+          : 99.0;
     const finalMegaJobFairFee = isNaN(parsedFee) ? 99.0 : Math.max(0, parsedFee);
 
     const parsedEmployerFee =
       typeof megaJobFairEmployerFee === 'number'
         ? megaJobFairEmployerFee
         : megaJobFairEmployerFee !== undefined && megaJobFairEmployerFee !== null && megaJobFairEmployerFee !== ''
-        ? parseFloat(megaJobFairEmployerFee)
-        : 499.0;
+          ? parseFloat(megaJobFairEmployerFee)
+          : 499.0;
     const finalMegaJobFairEmployerFee = isNaN(parsedEmployerFee) ? 499.0 : Math.max(0, parsedEmployerFee);
 
     const dataToSave = {
@@ -331,7 +331,7 @@ export async function POST(req: NextRequest) {
         if (Array.isArray(arr) && arr.length > 0) {
           parsedLocations = arr;
         }
-      } catch {}
+      } catch { }
     }
 
     const sanitizedSavedConfig = savedConfig ? { ...savedConfig } : {};

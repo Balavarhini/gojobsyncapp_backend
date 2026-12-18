@@ -52,6 +52,9 @@ export async function requireCandidateSession(
 ): Promise<{ id: string; email: string } | { error: NextResponse }> {
   const auth = await requireRole(req, 'candidate');
   if ('error' in auth) return auth;
+  if (auth.role !== 'candidate') {
+    return { error: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) };
+  }
   return { id: auth.id, email: auth.email };
 }
 
@@ -60,6 +63,9 @@ export async function requireCandidate(
 ): Promise<{ id: string; email: string } | { error: NextResponse }> {
   const auth = await requireRole(req, 'candidate');
   if ('error' in auth) return auth;
+  if (auth.role !== 'candidate') {
+    return { error: NextResponse.json({ error: 'Forbidden' }, { status: 403 }) };
+  }
   const account = await (prisma as any).candidateAccount.findUnique({
     where: { id: auth.id },
     select: { emailVerified: true },

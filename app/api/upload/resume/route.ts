@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { verifyCandidateAuth } from '@/lib/auth';
-import { deletePdfFromSupabaseStorage, uploadPdfToSupabaseStorage } from '@/lib/supabaseStorage';
+import { createSignedResumeUrl, deletePdfFromSupabaseStorage, uploadPdfToSupabaseStorage } from '@/lib/supabaseStorage';
 // PDF parsing requires CJS require in Next.js Turbopack
 // Polyfill DOMMatrix for pdf-parse inside Next.js node environment
 if (typeof global !== 'undefined' && !(global as any).DOMMatrix) {
-  (global as any).DOMMatrix = class DOMMatrix {};
+  (global as any).DOMMatrix = class DOMMatrix { };
 }
 const pdfParse = require('pdf-parse-new');
 
@@ -71,6 +71,7 @@ export async function POST(request: NextRequest) {
         await tx.candidateResume.deleteMany({
           where: { candidateAccountId: candidateId, id: { not: record.id } },
         });
+        const signedResumeUrl = await createSignedResumeUrl(uploaded.storageKey);
         await tx.candidateAccount.update({
           where: { id: candidateId },
           data: {
@@ -78,14 +79,14 @@ export async function POST(request: NextRequest) {
             resumeFileName: fileName,
             resumeSize: file.size,
             resumeUploadedAt: record.uploadedAt,
-            resumeUrl: uploaded.publicOrApiUrl,
+            resumeUrl: signedResumeUrl,
           },
         });
         await tx.candidate.updateMany({
           where: { email: account.email },
-          data: { resumeUrl: uploaded.publicOrApiUrl },
+          data: { resumeUrl: signedResumeUrl },
         });
-        return record;
+        return { record, signedResumeUrl };
       });
     } catch (error) {
       await deletePdfFromSupabaseStorage(uploaded.storageKey).catch((cleanupError) => {
@@ -111,51 +112,51 @@ export async function POST(request: NextRequest) {
     let extractedData: any = { skillsArr: [], email: '', phone: '' };
 
     try {
-        // pdf.js is very noisy about malformed fonts. Silence console.info/warn temporarily.
-        const originalInfo = console.info;
-        const originalWarn = console.warn;
-        console.info = () => {};
-        console.warn = () => {};
+      // pdf.js is very noisy about malformed fonts. Silence console.info/warn temporarily.
+      const originalInfo = console.info;
+      const originalWarn = console.warn;
+      console.info = () => { };
+      console.warn = () => { };
 
-        const data = await pdfParse(buffer);
+      const data = await pdfParse(buffer);
 
-        // Restore console
-        console.info = originalInfo;
-        console.warn = originalWarn;
-        
-        const text = data.text;
-        
-        // 1. Extract Email
-        const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/i);
-        if (emailMatch) extractedData.email = emailMatch[1];
-        
-        // 2. Extract Phone (basic regex for Indian/International formats)
-        const phoneMatch = text.match(/(?:(?:\+?91|0)[\s-]*)?(?:\d{5}[\s-]*\d{5}|\d{10}|\d{3}[\s-]*\d{3}[\s-]*\d{4})/);
-        if (phoneMatch) extractedData.phone = phoneMatch[0].replace(/[\s-]/g, '');
+      // Restore console
+      console.info = originalInfo;
+      console.warn = originalWarn;
 
-        // 3. Extract Skills (Keyword matching)
-        const lowerText = text.toLowerCase();
-        const foundSkills = new Set<string>();
-        SKILL_KEYWORDS.forEach(skill => {
-          // Escape special regex characters in the skill name (like + in C++)
-          const escapedSkill = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          // Use word boundary to avoid partial matches (e.g., 'go' matching 'good')
-          const regex = new RegExp(`\\b${escapedSkill}\\b`, 'i');
-          if (regex.test(lowerText)) {
-            // Capitalize for better display
-            foundSkills.add(skill === 'ui/ux' ? 'UI/UX' : skill.charAt(0).toUpperCase() + skill.slice(1));
-          }
-        });
-        extractedData.skillsArr = Array.from(foundSkills);
+      const text = data.text;
+
+      // 1. Extract Email
+      const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/i);
+      if (emailMatch) extractedData.email = emailMatch[1];
+
+      // 2. Extract Phone (basic regex for Indian/International formats)
+      const phoneMatch = text.match(/(?:(?:\+?91|0)[\s-]*)?(?:\d{5}[\s-]*\d{5}|\d{10}|\d{3}[\s-]*\d{3}[\s-]*\d{4})/);
+      if (phoneMatch) extractedData.phone = phoneMatch[0].replace(/[\s-]/g, '');
+
+      // 3. Extract Skills (Keyword matching)
+      const lowerText = text.toLowerCase();
+      const foundSkills = new Set<string>();
+      SKILL_KEYWORDS.forEach(skill => {
+        // Escape special regex characters in the skill name (like + in C++)
+        const escapedSkill = skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        // Use word boundary to avoid partial matches (e.g., 'go' matching 'good')
+        const regex = new RegExp(`\\b${escapedSkill}\\b`, 'i');
+        if (regex.test(lowerText)) {
+          // Capitalize for better display
+          foundSkills.add(skill === 'ui/ux' ? 'UI/UX' : skill.charAt(0).toUpperCase() + skill.slice(1));
+        }
+      });
+      extractedData.skillsArr = Array.from(foundSkills);
 
     } catch (parseError) {
       console.error('PDF parsing error:', parseError);
     }
 
-    return NextResponse.json({ 
-      url: uploaded.publicOrApiUrl,
+    return NextResponse.json({
+      url: resumeRecord.signedResumeUrl,
       name: fileName,
-      resume: resumeRecord,
+      resume: resumeRecord.record,
       extractedData
     });
   } catch (error) {

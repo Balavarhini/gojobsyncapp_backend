@@ -1370,8 +1370,8 @@ export default function CandidateApplicationsView({
                     <button
                       onClick={(e) => handleUpdateStatus(selectedCandidate.id, 'selected', e)}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${selectedCandidate.status === 'selected'
-                          ? 'bg-emerald-700 text-white ring-2 ring-emerald-400 font-extrabold'
-                          : 'bg-[#059669] hover:bg-[#047857] text-white'
+                        ? 'bg-emerald-700 text-white ring-2 ring-emerald-400 font-extrabold'
+                        : 'bg-[#059669] hover:bg-[#047857] text-white'
                         }`}
                     >
                       <Check size={14} /> {selectedCandidate.status === 'selected' ? 'Selected' : 'Select'}
@@ -1380,8 +1380,8 @@ export default function CandidateApplicationsView({
                     <button
                       onClick={(e) => handleUpdateStatus(selectedCandidate.id, 'rejected', e)}
                       className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all border shadow-xs cursor-pointer ${selectedCandidate.status === 'rejected'
-                          ? 'bg-rose-100 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700 font-extrabold'
-                          : 'bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800'
+                        ? 'bg-rose-100 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700 font-extrabold'
+                        : 'bg-white dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-800'
                         }`}
                     >
                       <X size={14} /> {selectedCandidate.status === 'rejected' ? 'Rejected' : 'Reject'}
@@ -1717,8 +1717,8 @@ export default function CandidateApplicationsView({
                 type="button"
                 onClick={() => setActiveMainTab('applied')}
                 className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${activeMainTab === 'applied'
-                    ? 'bg-white text-slate-900 shadow-sm border border-slate-200/80 ring-2 ring-[#4F46E5]/20'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  ? 'bg-white text-slate-900 shadow-sm border border-slate-200/80 ring-2 ring-[#4F46E5]/20'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                   }`}
               >
                 <Briefcase size={16} className={activeMainTab === 'applied' ? 'text-[#4F46E5]' : 'text-slate-400'} />
@@ -1736,15 +1736,15 @@ export default function CandidateApplicationsView({
                   if (aiCandidates.length === 0) fetchAiMatchedCandidates();
                 }}
                 className={`flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer ${activeMainTab === 'ai_matched'
-                    ? 'bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-md shadow-indigo-500/20'
-                    : 'text-slate-700 hover:text-slate-900 hover:bg-white/60'
+                  ? 'bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-md shadow-indigo-500/20'
+                  : 'text-slate-700 hover:text-slate-900 hover:bg-white/60'
                   }`}
               >
                 <Target size={16} className={activeMainTab === 'ai_matched' ? 'text-amber-300' : 'text-amber-500'} />
                 <span>AI-Matched Candidate CVs</span>
                 <span className={`px-2.5 py-0.5 rounded-full text-xs font-black ${activeMainTab === 'ai_matched'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-indigo-100 text-[#4F46E5] border border-indigo-200'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-indigo-100 text-[#4F46E5] border border-indigo-200'
                   }`}>
                   {aiPlanLoaded ? `${aiPlanInfo.cvQuota} CVs` : '...'}
                 </span>
@@ -1777,8 +1777,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('all'); setPage(1); }}
                   className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'all'
-                      ? 'bg-[#EEF2FF] dark:bg-indigo-950/80 text-[#4F46E5] dark:text-indigo-300 border-[#4F46E5] dark:border-indigo-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-[#EEF2FF] dark:bg-indigo-950/80 text-[#4F46E5] dark:text-indigo-300 border-[#4F46E5] dark:border-indigo-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="font-bold text-[#4F46E5] dark:text-indigo-400">{stats.total}</span>
@@ -1789,8 +1789,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('active'); setPage(1); }}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'active'
-                      ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-500 dark:border-emerald-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border-emerald-500 dark:border-emerald-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -1802,8 +1802,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('under_review'); setPage(1); }}
                   className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'under_review'
-                      ? 'bg-[#fffbeb] dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-500 dark:border-amber-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-[#fffbeb] dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border-amber-500 dark:border-amber-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="font-bold text-amber-600 dark:text-amber-400">{stats.underReview}</span>
@@ -1814,8 +1814,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('shortlisted'); setPage(1); }}
                   className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'shortlisted'
-                      ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border-sky-500 dark:border-sky-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border-sky-500 dark:border-sky-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="font-bold text-slate-900 dark:text-white">{stats.shortlisted}</span>
@@ -1826,8 +1826,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('selected'); setPage(1); }}
                   className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'selected'
-                      ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-500 dark:border-emerald-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border-emerald-500 dark:border-emerald-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">{stats.selected}</span>
@@ -1838,8 +1838,8 @@ export default function CandidateApplicationsView({
                 <button
                   onClick={() => { setStatusFilter('rejected'); setPage(1); }}
                   className={`flex items-center gap-2.5 px-4 py-2 rounded-xl text-sm font-semibold transition-all border cursor-pointer ${statusFilter === 'rejected'
-                      ? 'bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border-rose-500 dark:border-rose-500 shadow-xs'
-                      : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
+                    ? 'bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border-rose-500 dark:border-rose-500 shadow-xs'
+                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800'
                     }`}
                 >
                   <span className="font-bold text-rose-600 dark:text-rose-400">{stats.rejected}</span>
@@ -1948,8 +1948,8 @@ export default function CandidateApplicationsView({
                                 setStatusDropdownOpen(false);
                               }}
                               className={`w-full text-left px-4 py-2 text-sm transition-colors flex items-center justify-between cursor-pointer ${statusFilter === item.key
-                                  ? 'bg-slate-100 dark:bg-slate-700 font-bold text-slate-900 dark:text-white'
-                                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/80'
+                                ? 'bg-slate-100 dark:bg-slate-700 font-bold text-slate-900 dark:text-white'
+                                : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/80'
                                 }`}
                             >
                               <span>{item.label}</span>
@@ -2338,8 +2338,8 @@ export default function CandidateApplicationsView({
                                           key={opt.key}
                                           onClick={(e) => handleUpdateStatus(app.id, opt.key, e)}
                                           className={`w-full text-left px-3.5 py-1.5 text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer ${app.status === opt.key
-                                              ? 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white font-bold'
-                                              : 'text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/80 hover:text-slate-900 dark:hover:text-white'
+                                            ? 'bg-slate-100 dark:bg-slate-700 text-slate-900 dark:text-white font-bold'
+                                            : 'text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700/80 hover:text-slate-900 dark:hover:text-white'
                                             }`}
                                         >
                                           <span>{opt.label}</span>
@@ -2369,8 +2369,8 @@ export default function CandidateApplicationsView({
                                   <button
                                     onClick={(e) => handleUpdateStatus(app.id, 'shortlisted', e)}
                                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border shadow-2xs cursor-pointer ${app.status === 'shortlisted'
-                                        ? 'bg-indigo-100 dark:bg-indigo-900/80 text-indigo-800 dark:text-indigo-200 border-indigo-300 dark:border-indigo-700 font-bold'
-                                        : 'bg-indigo-50/60 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
+                                      ? 'bg-indigo-100 dark:bg-indigo-900/80 text-indigo-800 dark:text-indigo-200 border-indigo-300 dark:border-indigo-700 font-bold'
+                                      : 'bg-indigo-50/60 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200/80 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60'
                                       }`}
                                     title="Shortlist Candidate"
                                   >
@@ -2382,8 +2382,8 @@ export default function CandidateApplicationsView({
                                   <button
                                     onClick={(e) => handleUpdateStatus(app.id, 'selected', e)}
                                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border shadow-2xs cursor-pointer ${app.status === 'selected'
-                                        ? 'bg-emerald-100 dark:bg-emerald-900/80 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700 font-bold'
-                                        : 'bg-emerald-50/50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
+                                      ? 'bg-emerald-100 dark:bg-emerald-900/80 text-emerald-800 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700 font-bold'
+                                      : 'bg-emerald-50/50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                                       }`}
                                   >
                                     <Check size={12} />
@@ -2394,8 +2394,8 @@ export default function CandidateApplicationsView({
                                   <button
                                     onClick={(e) => handleUpdateStatus(app.id, 'rejected', e)}
                                     className={`px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors border shadow-2xs cursor-pointer ${app.status === 'rejected'
-                                        ? 'bg-rose-100 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700 font-bold'
-                                        : 'bg-rose-50/50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border-rose-200/80 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/60'
+                                      ? 'bg-rose-100 dark:bg-rose-900/80 text-rose-800 dark:text-rose-200 border-rose-300 dark:border-rose-700 font-bold'
+                                      : 'bg-rose-50/50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 border-rose-200/80 dark:border-rose-800 hover:bg-rose-100 dark:hover:bg-rose-900/60'
                                       }`}
                                   >
                                     <X size={12} />
@@ -2411,7 +2411,7 @@ export default function CandidateApplicationsView({
                                           method: 'POST',
                                           headers: { 'Content-Type': 'application/json' },
                                           body: JSON.stringify({
-                                            candidateAccountId: app.candidateAccount?.id,
+                                            candidateAccountId: app.candidateAccountId,
                                             applicationId: app.id,
                                           }),
                                         }).catch(() => { });
@@ -2498,8 +2498,8 @@ export default function CandidateApplicationsView({
                               key={`page-${pNum}`}
                               onClick={() => setPage(Number(pNum))}
                               className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${page === pNum
-                                  ? 'bg-[#4F46E5] text-white shadow-xs'
-                                  : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                                ? 'bg-[#4F46E5] text-white shadow-xs'
+                                : 'border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                                 }`}
                             >
                               {pNum}
@@ -2650,8 +2650,8 @@ export default function CandidateApplicationsView({
                   <button
                     onClick={() => setAiExpFilter('all')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${aiExpFilter === 'all'
-                        ? 'bg-[#EEF2FF] text-[#4F46E5] border border-indigo-200'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-[#EEF2FF] text-[#4F46E5] border border-indigo-200'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                   >
                     All Profiles ({aiCandidates.length})
@@ -2659,8 +2659,8 @@ export default function CandidateApplicationsView({
                   <button
                     onClick={() => setAiExpFilter('fresher')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${aiExpFilter === 'fresher'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                   >
                     Freshers
@@ -2668,8 +2668,8 @@ export default function CandidateApplicationsView({
                   <button
                     onClick={() => setAiExpFilter('experienced')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${aiExpFilter === 'experienced'
-                        ? 'bg-sky-50 text-sky-700 border border-sky-200'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                   >
                     Experienced
@@ -2763,10 +2763,10 @@ export default function CandidateApplicationsView({
                           <div className="flex flex-col items-end gap-1">
                             <span
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold shadow-2xs ${matchScore >= 90
-                                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                  : matchScore >= 75
-                                    ? 'bg-indigo-50 text-[#4F46E5] border border-indigo-200'
-                                    : 'bg-amber-50 text-amber-800 border border-amber-200'
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                : matchScore >= 75
+                                  ? 'bg-indigo-50 text-[#4F46E5] border border-indigo-200'
+                                  : 'bg-amber-50 text-amber-800 border border-amber-200'
                                 }`}
                             >
                               <Target size={11} className={matchScore >= 90 ? 'text-emerald-600' : 'text-[#4F46E5]'} />
@@ -2874,8 +2874,8 @@ export default function CandidateApplicationsView({
                             onClick={() => handleShortlistAiCandidate(cand)}
                             disabled={isShortlisting || isShortlisted}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer ${isShortlisted
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 font-extrabold cursor-default'
-                                : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-300 font-extrabold cursor-default'
+                              : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs'
                               }`}
                           >
                             {isShortlisted ? (
@@ -3237,8 +3237,8 @@ export default function CandidateApplicationsView({
                       type="button"
                       onClick={() => setCvViewMode('preview')}
                       className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${cvViewMode === 'preview'
-                          ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                     >
                       Original PDF
@@ -3247,8 +3247,8 @@ export default function CandidateApplicationsView({
                       type="button"
                       onClick={() => setCvViewMode('digital')}
                       className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${cvViewMode === 'digital'
-                          ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                         }`}
                     >
                       Digital ATS CV
@@ -3483,12 +3483,12 @@ export default function CandidateApplicationsView({
       {/* Floating Status Update & Email Notification Toast */}
       {statusFeedback && (
         <div className={`fixed bottom-6 right-6 z-50 animate-fade-in flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl border text-xs sm:text-sm font-bold backdrop-blur-md transition-all max-w-md ${statusFeedback.type === 'shortlisted'
-            ? 'bg-slate-900 text-white border-indigo-500 shadow-indigo-500/25 ring-2 ring-indigo-500/20'
-            : statusFeedback.type === 'selected'
-              ? 'bg-emerald-950 text-white border-emerald-500 shadow-emerald-500/25 ring-2 ring-emerald-500/20'
-              : statusFeedback.type === 'rejected'
-                ? 'bg-slate-900 text-slate-100 border-slate-700 shadow-slate-900/30'
-                : 'bg-white text-slate-900 border-slate-200 shadow-xl'
+          ? 'bg-slate-900 text-white border-indigo-500 shadow-indigo-500/25 ring-2 ring-indigo-500/20'
+          : statusFeedback.type === 'selected'
+            ? 'bg-emerald-950 text-white border-emerald-500 shadow-emerald-500/25 ring-2 ring-emerald-500/20'
+            : statusFeedback.type === 'rejected'
+              ? 'bg-slate-900 text-slate-100 border-slate-700 shadow-slate-900/30'
+              : 'bg-white text-slate-900 border-slate-200 shadow-xl'
           }`}>
           <span className="flex-1 leading-snug">{statusFeedback.message}</span>
           <button

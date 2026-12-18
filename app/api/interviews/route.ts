@@ -26,9 +26,9 @@ export async function GET(request: NextRequest) {
 
     const parsed = interviews.map(i => ({
       ...i,
-      candidateName: i.candidate.name,
+      candidateName: i.candidate?.name ?? null,
       requirementTitle: i.requirement.title,
-      interviewerName: i.interviewer.name,
+      interviewerName: i.interviewer?.name ?? null,
     }));
 
     return NextResponse.json(parsed);
@@ -184,9 +184,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       ...interview,
-      candidateName: interview.candidate.name,
+      candidateName: interview.candidate?.name ?? null,
       requirementTitle: interview.requirement.title,
-      interviewerName: interview.interviewer.name,
+      interviewerName: interview.interviewer?.name ?? null,
     }, { status: 201 });
   } catch (error) {
     console.error('Error creating interview:', error);
@@ -216,10 +216,12 @@ export async function DELETE(request: NextRequest) {
     await prisma.interview.delete({ where: { id } });
 
     // Mark candidate back to 'new' (or a different status) since interview was deleted
-    await prisma.candidate.update({
-      where: { id: interview.candidateId },
-      data: { status: 'new' }
-    });
+    if (interview.candidateId) {
+      await prisma.candidate.update({
+        where: { id: interview.candidateId },
+        data: { status: 'new' }
+      });
+    }
 
     return NextResponse.json({ success: true, message: 'Interview deleted successfully' });
   } catch (error) {

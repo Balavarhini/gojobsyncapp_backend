@@ -127,14 +127,19 @@ export async function POST(req: NextRequest) {
         timeStyle: 'short',
       });
       const emailPayload = buildGoJobSyncEmail({
-        recipientEmail: account.email,
-        firstName: (account.name || 'Candidate').split(/\s+/)[0],
+        subject: 'New login to your GoJobSync account',
+        greetingName: (account.name || 'Candidate').split(/\s+/)[0],
         pill: 'SECURITY ALERT',
         title: 'New login to your GoJobSync account',
         subtitle: `${deviceName} · ${loginTime} IST`,
-        bodyHtml: `<p>A new sign-in to your GoJobSync account was detected.</p><p><strong>Device:</strong> ${escapeHtml(deviceName)}<br/><strong>Time:</strong> ${escapeHtml(loginTime)} IST</p><p>If this was you, no action is needed. If you do not recognize this sign-in, please change your password immediately from Settings.</p>`,
+        paragraphs: [
+          'A new sign-in to your GoJobSync account was detected.',
+          `Device: ${deviceName} | Time: ${loginTime} IST`,
+        ],
         ctaLabel: 'Open GoJobSync',
         ctaUrl: `${process.env.APP_URL || 'https://www.gojobsync.com'}/careers/profile`,
+        secondaryNote:
+          'If this was you, no action is needed. If you do not recognize this sign-in, please change your password immediately from Settings.',
       });
       sendEmailWithSesFallback({
         to: account.email,
