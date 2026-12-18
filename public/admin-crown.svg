@@ -1,0 +1,8 @@
+<svg width="28" height="24" viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist Gold Crown -->
+  <path d="M2.5 18H25.5V19.8C25.5 20.7389 24.7389 21.5 23.8 21.5H4.2C3.26112 21.5 2.5 20.7389 2.5 19.8V18Z" fill="#D97706" />
+  <path d="M3.2 16.5L6.5 4.5L14 11.5L21.5 4.5L24.8 16.5H3.2Z" fill="#F59E0B" />
+  <circle cx="6.5" cy="3.5" r="2" fill="#F59E0B" />
+  <circle cx="14" cy="10.5" r="2" fill="#F59E0B" />
+  <circle cx="21.5" cy="3.5" r="2" fill="#F59E0B" />
+</svg>

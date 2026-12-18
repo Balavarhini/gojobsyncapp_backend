@@ -1,0 +1,1550 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id                        String              @id @default(cuid())
+  name                      String
+  email                     String              @unique
+  password                  String
+  role                      String
+  designation               String?
+  team                      String?
+  phone                     String              @default("")
+  avatar                    String?
+  department                String?
+  isActive                  Boolean             @default(true)
+  autoLogoutEnabled         Boolean             @default(false)
+  autoLogoutMinutes         Int                 @default(2)
+  shiftStartTime            String?             @default("09:30")
+  shiftEndTime              String?             @default("18:30")
+  gracePeriodMinutes        Int                 @default(15)
+  createdAt                 DateTime            @default(now())
+  updatedAt                 DateTime            @updatedAt
+  attendances               Attendance[]
+  auditLogs                 AuditLog[]
+  candidatesPushed          Candidate[]         @relation("AssignedBy")
+  assignedCandidatesHr      Candidate[]         @relation("AssignedHR")
+  assignedCandidatesInt     Candidate[]         @relation("AssignedInterviewer")
+  assignedCandidatesSupport Candidate[]         @relation("AssignedSupport")
+  coordinatorLeads          CompanyLead[]       @relation("CoordinatorLeads")
+  dmsLeads                  CompanyLead[]       @relation("DMSLeads")
+  contentTasks              ContentTask[]       @relation("AssignedContentTasks")
+  assignedTasks             DailyTask[]         @relation("TaskAssignee")
+  createdTasks              DailyTask[]         @relation("TaskCreator")
+  followUps                 FollowUp[]
+  interviews                Interview[]         @relation("InterviewInterviewer")
+  leadInteractions          LeadInteraction[]
+  leaveRequests             LeaveRequest[]
+  loginLogs                 LoginLog[]
+  notifications             Notification[]
+  onboardingTasks           OnboardingTask[]
+  performanceReviews        PerformanceReview[] @relation("ReviewEmployee")
+  conductedReviews          PerformanceReview[] @relation("ReviewManager")
+  portalJobShares           PortalJobShare[]    @relation("UserJobShares")
+  assignedTickets           Ticket[]            @relation("TicketAssignee")
+  createdTickets            Ticket[]            @relation("TicketCreator")
+  sentMessages              TicketMessage[]     @relation("MessageSender")
+}
+
+model Client {
+  id            String              @id @default(cuid())
+  companyName   String
+  contactPerson String
+  email         String
+  phone         String
+  address       String
+  industry      String
+  website       String?
+  status        String              @default("active")
+  source        String              @default("posted")
+  healthStatus  String?
+  notes         String?
+  lastContacted DateTime?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @default(now()) @updatedAt
+  interactions  ClientInteraction[]
+  requirements  JobRequirement[]
+  placements    Placement[]
+}
+
+model ClientInteraction {
+  id        String    @id @default(cuid())
+  clientId  String
+  userId    String?
+  type      String
+  date      DateTime?
+  notes     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @default(now()) @updatedAt
+  client    Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+}
+
+model JobRequirement {
+  id                    String                 @id @default(cuid())
+  clientId              String
+  title                 String
+  description           String
+  skills                String
+  experience            String
+  positions             Int
+  filledPositions       Int                    @default(0)
+  location              String
+  salaryRange           String
+  status                String                 @default("open")
+  priority              String                 @default("medium")
+  assignedRecruiters    String                 @default("[]")
+  deadline              String
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+  hrName                String?
+  hrEmail               String?
+  hrPhone               String?
+  hrWhatsapp            String?
+  genderPreference      String                 @default("any")
+  candidates            Candidate[]
+  candidateApplications CandidateApplication[]
+  savedByCandidates     CandidateSavedJob[]
+  interviews            Interview[]
+  client                Client                 @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  placements            Placement[]
+}
+
+model Candidate {
+  id                        String          @id @default(cuid())
+  name                      String
+  email                     String
+  phone                     String
+  skills                    String
+  experience                String
+  education                 String
+  currentCompany            String?
+  currentRole               String?
+  expectedSalary            String?
+  languages                 String?
+  location                  String
+  preferredLocations        String?
+  noticePeriod              String?
+  currentSalary             String?
+  resumeUrl                 String?
+  portfolioUrl              String?
+  githubUrl                 String?
+  linkedinUrl               String?
+  leetcodeUrl               String?
+  hackerrankUrl             String?
+  codechefUrl               String?
+  codeforcesUrl             String?
+  designUrl                 String?
+  otherUrl                  String?
+  gender                    String?
+  dob                       String?
+  status                    String          @default("new")
+  source                    String          @default("applied")
+  appliedFor                String?
+  assignedHrId              String?
+  assignedInterviewerId     String?
+  assignedSupportId         String?
+  assignedById              String?
+  operationCallStatus       String?
+  operationCallNotes        String?
+  operationCallScreenshot   String?
+  notes                     String?
+  whatsappSent              Boolean         @default(false)
+  emailSent                 Boolean         @default(false)
+  profileVerificationStatus String          @default("Pending")
+  createdAt                 DateTime        @default(now())
+  updatedAt                 DateTime        @updatedAt
+  requirement               JobRequirement? @relation(fields: [appliedFor], references: [id])
+  assignedBy                User?           @relation("AssignedBy", fields: [assignedById], references: [id])
+  assignedHr                User?           @relation("AssignedHR", fields: [assignedHrId], references: [id])
+  assignedInt               User?           @relation("AssignedInterviewer", fields: [assignedInterviewerId], references: [id])
+  assignedSupport           User?           @relation("AssignedSupport", fields: [assignedSupportId], references: [id])
+  documents                 Document[]
+  followUps                 FollowUp[]
+  interviews                Interview[]
+  placements                Placement[]
+}
+
+model Interview {
+  id                    String               @id @default(cuid())
+  candidateId           String?
+  candidateApplicationId String?
+  requirementId         String
+  interviewerId         String?
+  interviewerName       String?
+  scheduledAt           String
+  duration              Int                  @default(60)
+  type                  String               @default("technical")
+  mode                  String?
+  meetingLink           String?
+  address               String?
+  notes                 String?
+  status                String               @default("scheduled")
+  candidateResponse     String               @default("pending")
+  candidateResponseNote String?
+  feedback              String?
+  rating                Int?
+  recommendation        String?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+  candidate             Candidate?           @relation(fields: [candidateId], references: [id], onDelete: SetNull)
+  candidateApplication  CandidateApplication? @relation(fields: [candidateApplicationId], references: [id], onDelete: SetNull)
+  interviewer           User?                @relation("InterviewInterviewer", fields: [interviewerId], references: [id], onDelete: SetNull)
+  requirement           JobRequirement       @relation(fields: [requirementId], references: [id])
+
+  @@index([candidateApplicationId, scheduledAt, status])
+  @@index([requirementId, scheduledAt, status])
+}
+
+model Placement {
+  id             String         @id @default(cuid())
+  candidateId    String
+  requirementId  String
+  clientId       String
+  position       String
+  salary         String
+  joiningDate    String
+  status         String         @default("offer_sent")
+  offerLetterUrl String?
+  notes          String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  candidate      Candidate      @relation(fields: [candidateId], references: [id])
+  client         Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  requirement    JobRequirement @relation(fields: [requirementId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("info")
+  isRead    Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  userName  String
+  action    String
+  module    String
+  details   String
+  ipAddress String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model FollowUp {
+  id          String    @id @default(cuid())
+  candidateId String
+  hrId        String
+  status      String
+  remarks     String?
+  createdAt   DateTime  @default(now())
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  hr          User      @relation(fields: [hrId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id          String    @id @default(cuid())
+  candidateId String
+  type        String
+  name        String
+  url         String
+  uploadedAt  DateTime  @default(now())
+  candidate   Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+}
+
+model Attendance {
+  id         String              @id @default(cuid())
+  userId     String
+  date       String
+  loginTime  DateTime
+  logoutTime DateTime?
+  status     String
+  totalHours Float?
+  isApproved Boolean             @default(true)
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions   AttendanceSession[]
+
+  @@unique([userId, date])
+}
+
+model AttendanceSession {
+  id           String     @id @default(cuid())
+  attendanceId String
+  loginTime    DateTime   @default(now())
+  logoutTime   DateTime?
+  attendance   Attendance @relation(fields: [attendanceId], references: [id], onDelete: Cascade)
+}
+
+model LoginLog {
+  id        String   @id @default(cuid())
+  userId    String
+  timestamp DateTime @default(now())
+  ipAddress String?
+  userAgent String?
+  status    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model LeaveRequest {
+  id        String   @id @default(cuid())
+  userId    String
+  startDate String
+  endDate   String
+  reason    String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PerformanceReview {
+  id           String   @id @default(cuid())
+  employeeId   String
+  managerId    String
+  reviewPeriod String
+  rating       Int
+  kpiScore     Int
+  comments     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  employee     User     @relation("ReviewEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  manager      User     @relation("ReviewManager", fields: [managerId], references: [id], onDelete: Cascade)
+}
+
+model OnboardingTask {
+  id          String    @id @default(cuid())
+  employeeId  String
+  taskName    String
+  isCompleted Boolean   @default(false)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  employee    User      @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model Ticket {
+  id           String          @id @default(cuid())
+  creatorId    String
+  assignedRole String
+  assignedToId String?
+  subject      String
+  status       String          @default("open")
+  isEscalated  Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  assignee     User?           @relation("TicketAssignee", fields: [assignedToId], references: [id])
+  creator      User            @relation("TicketCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  messages     TicketMessage[]
+}
+
+model TicketMessage {
+  id        String   @id @default(cuid())
+  ticketId  String
+  senderId  String
+  message   String
+  createdAt DateTime @default(now())
+  sender    User     @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  ticket    Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+}
+
+model CandidateAccount {
+  id                       String                    @id @default(cuid())
+  name                     String
+  email                    String                    @unique
+  phone                    String
+  password                 String
+  headline                 String?
+  summary                  String?
+  skills                   String                    @default("[]")
+  experience               String?
+  education                String?
+  languages                String?
+  location                 String?
+  profileViews             Int                       @default(0)
+  resumeUrl                String?
+  resumePath               String?
+  resumeFileName           String?
+  resumeSize               Int?
+  resumeUploadedAt         DateTime?
+  photoUrl                 String?
+  photoPath                String?
+  portfolioUrl             String?
+  githubUrl                String?
+  linkedinUrl              String?
+  leetcodeUrl              String?
+  hackerrankUrl            String?
+  codechefUrl              String?
+  codeforcesUrl            String?
+  designUrl                String?
+  otherUrl                 String?
+  currentCompany           String?
+  currentRole              String?
+  expectedSalary           String?
+  preferredRoles           String?
+  preferredLocations       String?
+  currentSalary            String?
+  noticePeriod             String?
+  gender                   String?
+  dob                      String?
+  lastLoginAt              DateTime?
+  employmentType           String?
+  willingToRelocate        Boolean                   @default(false)
+  isVerified               Boolean                   @default(true)
+  createdAt                DateTime                  @default(now())
+  updatedAt                DateTime                  @updatedAt
+  hasResumePackage         Boolean                   @default(false)
+  hasPortfolioPackage      Boolean                   @default(false)
+  atsScore                 Int?
+  atsFeedback              String?
+  portfolioSlug            String?                   @unique
+  portfolioSettings        String?                   @default("{}")
+  hasHrContactPackage      Boolean                   @default(false)
+  hrContactUnlocksLeft     Int                       @default(0)
+  city                     String?
+  country                  String?
+  currentSalaryCurrency    String?                   @default("INR")
+  currentSalaryPeriod      String?                   @default("Annual")
+  expectedSalaryCurrency   String?                   @default("INR")
+  expectedSalaryPeriod     String?                   @default("Annual")
+  fullAddress              String?
+  locality                 String?
+  postalCode               String?
+  preferredDepartments     String?
+  preferredIndustries      String?
+  preferredWorkMode        String?
+  profileVisible           Boolean                   @default(true)
+  state                    String?
+  lastLogoutAllAt          DateTime?
+  settingsJson             String?                   @default("{}")
+  twoFactorEnabled         Boolean                   @default(false)
+  twoFactorMethod          String                    @default("email_otp")
+  emailVerificationExpires DateTime?
+  emailVerificationToken   String?
+  emailVerified            Boolean                   @default(false)
+  emailVerifiedAt          DateTime?
+  passwordResetExpires     DateTime?
+  passwordResetToken       String?
+  applications             CandidateApplication[]
+  educations               CandidateEducation[]
+  experiences              CandidateExperience[]
+  invoices                 CandidateInvoice[]
+  messages                 CandidateMessage[]
+  deviceTokens             DeviceToken[]
+  otps                     CandidateOtp[]
+  resumes                  CandidateResume[]
+  savedJobs                CandidateSavedJob[]
+  skillItems               CandidateSkill[]
+  subscriptions            CandidateSubscription[]
+  hiredByEmployers         EmployerHiredCandidate[]
+  savedByEmployers         EmployerSavedCandidate[]
+  megaJobFairRegistrations MegaJobFairRegistration[]
+  jobShares                PortalJobShare[]
+  portalPlacements         PortalPlacement[]
+
+  @@index([createdAt])
+}
+
+model CandidateResume {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  fileName           String
+  fileType           String
+  fileSize           Int
+  storageKey         String
+  parsingStatus      String           @default("pending")
+  uploadedAt         DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@index([candidateAccountId, uploadedAt])
+}
+
+model CandidateSkill {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  skillName          String
+  source             String           @default("manual")
+  verifiedByUser     Boolean          @default(true)
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateAccountId, skillName])
+  @@index([candidateAccountId])
+}
+
+model CandidateEducation {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  educationLevel     String
+  degree             String
+  specialization     String?
+  institutionName    String
+  gradingType        String           @default("CGPA")
+  gradeValue         String?
+  yearOfPassing      Int
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@index([candidateAccountId, yearOfPassing])
+}
+
+model CandidateExperience {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  companyName        String
+  jobTitle           String
+  employmentType     String?
+  department         String?
+  startDate          String
+  endDate            String?
+  currentlyWorking   Boolean          @default(false)
+  salary             String?
+  jobDescription     String?
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@index([candidateAccountId, createdAt])
+}
+
+model CandidateOtp {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  purpose            String
+  targetEmail        String
+  otpHash            String
+  attempts           Int              @default(0)
+  maxAttempts        Int              @default(5)
+  used               Boolean          @default(false)
+  expiresAt          DateTime
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@index([candidateAccountId, purpose, createdAt])
+}
+
+model CandidateApplication {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  requirementId      String?
+  coverNote          String?
+  status             String           @default("applied")
+  appliedAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  requirement        JobRequirement?  @relation(fields: [requirementId], references: [id])
+  interviews         Interview[]
+}
+
+model CandidateSavedJob {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  requirementId      String
+  savedAt            DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  requirement        JobRequirement   @relation(fields: [requirementId], references: [id], onDelete: Cascade)
+
+  @@unique([candidateAccountId, requirementId])
+}
+
+model CandidateMessage {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  sender             String
+  message            String
+  type               String           @default("message")
+  link               String?
+  isRead             Boolean          @default(false)
+  sentAt             DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+}
+
+model DeviceToken {
+  id                 String           @id @default(cuid())
+  token              String           @unique
+  platform           String           @default("android")
+  candidateAccountId String
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+
+  @@index([candidateAccountId])
+}
+
+model CandidateSubscription {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  planName           String
+  amount             Float
+  gstAmount          Float            @default(0)
+  totalAmount        Float
+  currency           String           @default("INR")
+  razorpayOrderId    String?
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  status             String           @default("pending")
+  features           String           @default("[]")
+  expiresAt          DateTime
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+}
+
+model CandidateInvoice {
+  id                 String           @id @default(cuid())
+  invoiceNumber      String           @unique
+  candidateAccountId String
+  candidateName      String
+  email              String
+  planName           String
+  amount             Float
+  gstAmount          Float            @default(0)
+  totalAmount        Float
+  status             String           @default("pending")
+  paidAt             DateTime?
+  createdAt          DateTime         @default(now())
+  packageId          String?
+  razorpayOrderId    String?
+  razorpayPaymentId  String?          @unique
+  gstRate            Float            @default(18)
+  pdfUrl             String?
+  emailStatus        String           @default("pending")
+  emailSentAt        DateTime?
+  emailError         String?
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  content    String
+  excerpt    String?
+  coverImage String?
+  author     String
+  status     String   @default("draft")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model DailyTask {
+  id         String   @id @default(cuid())
+  text       String
+  priority   String   @default("medium")
+  completed  Boolean  @default(false)
+  creatorId  String
+  assigneeId String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  assignee   User     @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: Cascade)
+  creator    User     @relation("TaskCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  isActive     Boolean  @default(true)
+  subscribedAt DateTime @default(now())
+}
+
+model Package {
+  id             String   @id @default(cuid())
+  name           String
+  packageType    String   @default("company")
+  price          Float
+  gstRate        Float    @default(0)
+  duration       Int      @default(30)
+  jobPosts       Int      @default(5)
+  resumeViews    Int      @default(50)
+  candidateViews Int      @default(0)
+  features       String   @default("[]")
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Coupon {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  discount   Float
+  maxUses    Int      @default(100)
+  usedCount  Int      @default(0)
+  validFrom  String
+  validUntil String
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model MediaFile {
+  id         String   @id @default(cuid())
+  name       String
+  url        String
+  type       String
+  size       Int      @default(0)
+  uploadedBy String?
+  createdAt  DateTime @default(now())
+}
+
+model Location {
+  id        String   @id @default(cuid())
+  name      String
+  state     String?
+  country   String   @default("India")
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model PaymentSetting {
+  id            String   @id @default(cuid())
+  gatewayName   String   @default("razorpay")
+  apiKey        String   @default("")
+  apiSecret     String   @default("")
+  gstRate       Float    @default(18.0)
+  invoicePrefix String   @default("INV")
+  isActive      Boolean  @default(true)
+  updatedAt     DateTime @updatedAt
+}
+
+model Invoice {
+  id            String    @id @default(cuid())
+  invoiceNumber String    @unique
+  companyName   String
+  email         String
+  packageName   String
+  amount        Float
+  gstAmount     Float     @default(0)
+  totalAmount   Float
+  status        String    @default("pending")
+  paidAt        DateTime?
+  createdAt     DateTime  @default(now())
+}
+
+model Employer {
+  id                   String                       @id @default(cuid())
+  companyName          String
+  gstNumber            String
+  address              String
+  contactPerson        String
+  contactPhone         String
+  email                String                       @unique
+  password             String
+  industry             String
+  about                String
+  logoUrl              String?
+  website              String?
+  isVerified           Boolean                      @default(true)
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
+  hiredCandidates      EmployerHiredCandidate[]
+  jobs                 EmployerJob[]
+  savedCandidates      EmployerSavedCandidate[]
+  subscriptions        EmployerSubscription[]
+  jobFairRegistrations JobFairCompanyRegistration[]
+}
+
+model EmployerJob {
+  id               String    @id @default(cuid())
+  employerId       String
+  title            String
+  description      String
+  skills           String    @default("[]")
+  experience       String
+  location         String
+  salaryRange      String
+  jobType          String    @default("full-time")
+  field            String
+  openings         Int       @default(1)
+  status           String    @default("active")
+  scheduledAt      DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  hrName           String?
+  hrEmail          String?
+  hrPhone          String?
+  hrWhatsapp       String?
+  genderPreference String    @default("any")
+  employer         Employer  @relation(fields: [employerId], references: [id], onDelete: Cascade)
+}
+
+model EmployerSavedCandidate {
+  id                 String           @id @default(cuid())
+  employerId         String
+  candidateAccountId String
+  savedAt            DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  employer           Employer         @relation(fields: [employerId], references: [id], onDelete: Cascade)
+
+  @@unique([employerId, candidateAccountId])
+}
+
+model EmployerSubscription {
+  id                 String   @id @default(cuid())
+  employerId         String
+  planName           String
+  planType           String   @default("job_posting")
+  jobsAllowed        Int      @default(0)
+  jobsUsed           Int      @default(0)
+  resumeViewsAllowed Int      @default(0)
+  resumeViewsUsed    Int      @default(0)
+  amount             Float
+  gstAmount          Float    @default(0)
+  totalAmount        Float
+  currency           String   @default("INR")
+  razorpayOrderId    String?
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  status             String   @default("active")
+  expiresAt          DateTime
+  createdAt          DateTime @default(now())
+  employer           Employer @relation(fields: [employerId], references: [id], onDelete: Cascade)
+}
+
+model CompanyLead {
+  id                 String            @id @default(cuid())
+  companyName        String
+  email              String?
+  phone              String?
+  status             String            @default("fresh")
+  contactPerson      String?
+  position           String?
+  website            String?
+  address            String?
+  requirementDetails String?
+  validityTime       String?
+  remark             String?
+  dmsId              String
+  coordinatorId      String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  coordinator        User?             @relation("CoordinatorLeads", fields: [coordinatorId], references: [id])
+  dms                User              @relation("DMSLeads", fields: [dmsId], references: [id])
+  interactions       LeadInteraction[]
+}
+
+model LeadInteraction {
+  id        String      @id @default(cuid())
+  leadId    String
+  userId    String
+  type      String
+  notes     String
+  date      DateTime    @default(now())
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  lead      CompanyLead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  role      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model AssessmentResult {
+  id                   String   @id @default(cuid())
+  candidateId          String?
+  candidateName        String
+  email                String
+  jobRole              String
+  assessmentName       String   @default("AI Technical & Coding Interview")
+  difficulty           String
+  codingSubDifficulty  String?
+  duration             String
+  totalQuestions       Int
+  attemptedQuestions   Int
+  unansweredQuestions  Int
+  finalScore           Float
+  percentage           Float
+  overallResult        String
+  performanceLevel     String
+  hiringRecommendation String
+  recommendationReason String
+  sectionScoresJson    String
+  codingDetailsJson    String
+  skillAnalysisJson    String
+  questionReviewJson   String
+  strengthsJson        String
+  improvementsJson     String
+  scoreFormulaJson     String
+  mcqScore             Float    @default(0)
+  codingScore          Float    @default(0)
+  scenarioScore        Float    @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model VideoIntroduction {
+  id            String   @id @default(cuid())
+  candidateId   String?
+  candidateName String
+  email         String
+  videoUrl      String
+  duration      String
+  durationSec   Int
+  status        String   @default("submitted")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AdBanner {
+  id           String   @id @default(cuid())
+  title        String   @default("Try Mock AI Interview for just ₹49")
+  subText      String   @default("Get Noticed Instantly")
+  badgeText    String   @default("LIMITED OFFER")
+  isActive     Boolean  @default(true)
+  heroTitle    String   @default("Mock AI")
+  heroSubText  String   @default("₹49 Only")
+  heroIsActive Boolean  @default(true)
+  updatedAt    DateTime @updatedAt
+}
+
+model EmployerHiredCandidate {
+  id                 String           @id @default(cuid())
+  employerId         String
+  candidateAccountId String
+  createdAt          DateTime         @default(now())
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  employer           Employer         @relation(fields: [employerId], references: [id], onDelete: Cascade)
+
+  @@unique([employerId, candidateAccountId])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  name        String
+  description String?
+  status      String        @default("active")
+  priority    String        @default("medium")
+  progress    Int           @default(0)
+  startDate   DateTime?
+  dueDate     DateTime?
+  teamMembers String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  bugs        Bug[]
+  tasks       ProjectTask[]
+  releases    Release[]
+  sprints     Sprint[]
+  testCases   TestCase[]
+}
+
+model ProjectTask {
+  id          String    @id @default(cuid())
+  projectId   String
+  sprintId    String?
+  title       String
+  description String?
+  status      String    @default("todo")
+  priority    String    @default("medium")
+  assigneeId  String?
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sprint      Sprint?   @relation(fields: [sprintId], references: [id])
+}
+
+model Bug {
+  id          String   @id @default(cuid())
+  projectId   String?
+  title       String
+  description String?
+  severity    String   @default("medium")
+  status      String   @default("open")
+  reporterId  String?
+  assigneeId  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project? @relation(fields: [projectId], references: [id])
+}
+
+model TestCase {
+  id          String   @id @default(cuid())
+  projectId   String?
+  title       String
+  description String?
+  status      String   @default("pending")
+  authorId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  project     Project? @relation(fields: [projectId], references: [id])
+}
+
+model Release {
+  id          String    @id @default(cuid())
+  projectId   String?
+  version     String
+  releaseDate DateTime?
+  status      String    @default("planned")
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  project     Project?  @relation(fields: [projectId], references: [id])
+}
+
+model College {
+  id            String        @id @default(cuid())
+  name          String
+  location      String
+  contactPerson String?
+  contactPhone  String?
+  contactEmail  String?
+  tier          String        @default("Tier 3")
+  status        String        @default("active")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  drives        CampusDrive[]
+  venues        CampusVenue[]
+}
+
+model CampusDrive {
+  id               String             @id @default(cuid())
+  collegeId        String
+  date             String
+  status           String             @default("scheduled")
+  expectedStudents Int                @default(0)
+  actualStudents   Int?
+  notes            String?
+  requirements     String             @default("[]")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  assessments      CampusAssessment[]
+  college          College            @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  students         CampusStudent[]
+}
+
+model Meeting {
+  id           String   @id @default(cuid())
+  title        String
+  date         String
+  time         String?
+  participants String?
+  notes        String?
+  status       String   @default("scheduled")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model MarketingCampaign {
+  id          String        @id @default(cuid())
+  name        String
+  platform    String
+  status      String        @default("Active")
+  budget      Float         @default(0)
+  spent       Float         @default(0)
+  clicks      Int           @default(0)
+  impressions Int           @default(0)
+  leads       Int           @default(0)
+  startDate   DateTime      @default(now())
+  endDate     DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  tasks       ContentTask[]
+}
+
+model ContentTask {
+  id           String            @id @default(cuid())
+  campaignId   String
+  title        String
+  contentType  String            @default("post")
+  assignedToId String?
+  status       String            @default("draft")
+  publishDate  String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  assignedTo   User?             @relation("AssignedContentTasks", fields: [assignedToId], references: [id])
+  campaign     MarketingCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+}
+
+model Sprint {
+  id        String        @id @default(cuid())
+  projectId String
+  name      String
+  startDate String
+  endDate   String
+  status    String        @default("planned")
+  goals     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  devTasks  ProjectTask[]
+  project   Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model SeoTask {
+  id        String   @id @default(cuid())
+  title     String
+  priority  String   @default("Medium")
+  status    String   @default("Pending")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Backlink {
+  id        String   @id @default(cuid())
+  source    String
+  page      String
+  da        Int      @default(0)
+  type      String   @default("DoFollow")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SocialPost {
+  id        String   @id @default(cuid())
+  platform  String
+  dayOfWeek String
+  content   String
+  status    String   @default("Scheduled")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SocialMetric {
+  id            String   @id @default(cuid())
+  platform      String   @unique
+  followers     Int      @default(0)
+  likes         Int      @default(0)
+  comments      Int      @default(0)
+  shares        Int      @default(0)
+  reach         Int      @default(0)
+  impressions   Int      @default(0)
+  profileVisits Int      @default(0)
+  linkClicks    Int      @default(0)
+  growthRate    String   @default("+0.0%")
+  updatedAt     DateTime @updatedAt
+}
+
+model MarketingPost {
+  id        String   @id @default(cuid())
+  title     String
+  platform  String
+  type      String
+  status    String
+  date      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingReel {
+  id        String   @id @default(cuid())
+  title     String
+  views     String
+  likes     String
+  duration  String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingCreative {
+  id        String   @id @default(cuid())
+  title     String
+  type      String
+  platform  String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PublishingQueue {
+  id           String   @id @default(cuid())
+  title        String
+  platform     String
+  scheduledFor String
+  status       String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model MarketingPlan {
+  id        String   @id @default(cuid())
+  topic     String
+  type      String
+  channels  String
+  deadline  String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingIdea {
+  id        String   @id @default(cuid())
+  idea      String
+  category  String
+  priority  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingPerformance {
+  id        String   @id @default(cuid())
+  title     String
+  type      String
+  views     String
+  shares    Int      @default(0)
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingContentItem {
+  id        String   @id @default(cuid())
+  title     String
+  type      String
+  words     Int      @default(0)
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingBlog {
+  id        String   @id @default(cuid())
+  title     String
+  author    String
+  date      String
+  reads     String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MarketingArticle {
+  id        String   @id @default(cuid())
+  title     String
+  category  String
+  date      String
+  reads     String
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CampusVenue {
+  id         String   @id @default(cuid())
+  collegeId  String
+  name       String
+  capacity   Int
+  facilities String
+  status     String   @default("Available")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  college    College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+}
+
+model CampusStudent {
+  id              String                 @id @default(cuid())
+  driveId         String
+  name            String
+  email           String
+  phone           String
+  department      String
+  cgpa            String
+  status          String                 @default("Registered")
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  drive           CampusDrive            @relation(fields: [driveId], references: [id], onDelete: Cascade)
+  technicalRecord CampusTechnicalRecord?
+}
+
+model CampusAssessment {
+  id        String      @id @default(cuid())
+  driveId   String
+  title     String
+  type      String
+  date      String
+  status    String      @default("Upcoming")
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  drive     CampusDrive @relation(fields: [driveId], references: [id], onDelete: Cascade)
+}
+
+model CampusTechnicalRecord {
+  id                  String        @id @default(cuid())
+  studentId           String        @unique
+  screeningScore      Int?
+  programmingScore    Int?
+  interviewScore      Int?
+  interviewerFeedback String?
+  status              String        @default("Pending")
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  student             CampusStudent @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model PortalEmployer {
+  id                 String      @id @default(cuid())
+  name               String
+  email              String      @unique
+  phone              String
+  companyName        String
+  website            String?
+  verificationStatus String      @default("Pending")
+  status             String      @default("Active")
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  jobs               PortalJob[]
+}
+
+model PortalJob {
+  id                 String            @id @default(cuid())
+  employerId         String
+  title              String
+  location           String
+  jobType            String            @default("Full-time")
+  salary             String?
+  status             String            @default("Active")
+  verificationStatus String            @default("Pending")
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+  employer           PortalEmployer    @relation(fields: [employerId], references: [id], onDelete: Cascade)
+  jobShares          PortalJobShare[]
+  placements         PortalPlacement[]
+}
+
+model PortalJobShare {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  portalJobId        String
+  sharedByUserId     String
+  status             String           @default("Shared")
+  remarks            String?
+  nextFollowUpDate   DateTime?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  portalJob          PortalJob        @relation(fields: [portalJobId], references: [id], onDelete: Cascade)
+  sharedByUser       User             @relation("UserJobShares", fields: [sharedByUserId], references: [id], onDelete: Cascade)
+}
+
+model PortalPlacement {
+  id                 String           @id @default(cuid())
+  candidateAccountId String
+  portalJobId        String
+  status             String           @default("Shortlisted")
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  portalJob          PortalJob        @relation(fields: [portalJobId], references: [id], onDelete: Cascade)
+}
+
+model SitePopupConfig {
+  id                         String   @id @default(cuid())
+  standardPopupActive        Boolean  @default(true)
+  megaJobFairActive          Boolean  @default(false)
+  megaJobFairBannerActive    Boolean  @default(false)
+  megaJobFairJobseekerActive Boolean  @default(true)
+  megaJobFairEmployerActive  Boolean  @default(true)
+  megaJobFairTitle           String   @default("MEGA JOB FAIR 2026")
+  megaJobFairSubtitle        String   @default("500+ Companies | Tech & Non-Tech Domains")
+  megaJobFairVenue           String   @default("Dr. M.G.R. University")
+  eventDate                  String?  @default("12 December 2026")
+  megaJobFairFee             Float    @default(99.0)
+  megaJobFairEmployerFee     Float    @default(499.0)
+  megaJobFairHelpline        String   @default("7305940312")
+  megaJobFairWebsite         String   @default("www.gojobsync.com")
+  posterImageUrl             String?  @default("/images/jobfair/mega-job-fair-2026.jpg")
+  posterImageData            String?
+  posterImageMime            String?
+  domains                    String?  @default("IT & Software, Engineering & Manufacturing, Automobile & Automotive Components, Logistics & Supply Chain, HR & Recruitment, Banking, Finance & Accounting, Sales & Marketing, BPO & Customer Support, Healthcare & Pharmaceuticals, Retail, FMCG & E-Commerce")
+  tagPrefix                  String   @default("MJF-")
+  megaJobFairTickerText      String?
+  locationsJson              String?  @default("[]")
+  updatedAt                  DateTime @updatedAt
+  createdAt                  DateTime @default(now())
+}
+
+model JobFairEvent {
+  id                     String                       @id @default(cuid())
+  title                  String
+  collegeId              String?
+  collegeName            String
+  location               String
+  eventDate              String
+  eventTime              String?                      @default("09:00 AM - 05:00 PM")
+  eligibleBranches       String                       @default("[]")
+  participatingCompanies String                       @default("[]")
+  expectedStudents       Int                          @default(0)
+  feeAmount              Float                        @default(99.0)
+  tagCode                String                       @default("MGR")
+  status                 String                       @default("upcoming")
+  coordinatorId          String?
+  coordinatorName        String?
+  coordinatorPhone       String?
+  notes                  String?
+  createdAt              DateTime                     @default(now())
+  updatedAt              DateTime                     @updatedAt
+  companyRegistrations   JobFairCompanyRegistration[]
+  registrations          MegaJobFairRegistration[]
+
+  @@index([collegeName])
+  @@index([status])
+}
+
+model MegaJobFairRegistration {
+  id                 String           @id @default(cuid())
+  tagNumber          String           @unique
+  candidateAccountId String
+  jobFairEventId     String?
+  collegeName        String
+  degree             String?
+  department         String?
+  cgpa               String?
+  passingYear        String?
+  amount             Float            @default(99.0)
+  paymentStatus      String           @default("paid")
+  razorpayOrderId    String?
+  razorpayPaymentId  String?
+  razorpaySignature  String?
+  invoiceNumber      String?          @unique
+  profileSnapshot    String?
+  registeredAt       DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  candidateAccount   CandidateAccount @relation(fields: [candidateAccountId], references: [id], onDelete: Cascade)
+  jobFairEvent       JobFairEvent?    @relation(fields: [jobFairEventId], references: [id])
+
+  @@index([collegeName])
+  @@index([registeredAt])
+  @@index([candidateAccountId])
+}
+
+model JobFairCompanyRegistration {
+  id                String        @id @default(cuid())
+  tagNumber         String        @unique
+  companyName       String
+  companyEmail      String
+  companyPhone      String
+  companyAddress    String
+  location          String
+  selectedCity      String?
+  selectedVenue     String?
+  selectedEventDate String?
+  jobFairEventId    String?
+  employerId        String?
+  repCount          Int           @default(2)
+  representatives   String
+  domain            String
+  totalOpenings     Int           @default(0)
+  jobRoles          String
+  tier              String        @default("2_rep")
+  amount            Float         @default(499.0)
+  gstAmount         Float         @default(89.82)
+  totalAmount       Float         @default(588.82)
+  paymentStatus     String        @default("paid")
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  razorpaySignature String?
+  invoiceNumber     String?       @unique
+  freeJobsAllocated Int           @default(2)
+  freeJobsUsed      Int           @default(0)
+  gstNumber         String?       @default("NA")
+  country           String?       @default("India")
+  state             String?
+  city              String?
+  contactPerson     String?
+  natureOfCompany   String?
+  aboutCompany      String?
+  registeredAt      DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  employer          Employer?     @relation(fields: [employerId], references: [id])
+  jobFairEvent      JobFairEvent? @relation(fields: [jobFairEventId], references: [id])
+
+  @@index([companyEmail])
+  @@index([jobFairEventId])
+  @@index([registeredAt])
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model chatbot_conversations {
+  id                   String             @id
+  candidate_account_id String
+  title                String             @default("GoJobSync Career Assistant")
+  created_at           DateTime           @default(now()) @db.Timestamptz(6)
+  updated_at           DateTime           @default(now()) @db.Timestamptz(6)
+  chatbot_messages     chatbot_messages[]
+
+  @@index([candidate_account_id, updated_at(sort: Desc)], map: "idx_chatbot_conv_candidate")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model chatbot_messages {
+  id                    String                @id
+  conversation_id       String
+  candidate_account_id  String
+  role                  String
+  content               String
+  category              String?
+  sources               Json                  @default("[]")
+  created_at            DateTime              @default(now()) @db.Timestamptz(6)
+  chatbot_conversations chatbot_conversations @relation(fields: [conversation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([conversation_id, created_at], map: "idx_chatbot_msg_conv")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model document_embeddings {
+  id                  String                 @id
+  chunk_id            String
+  document_id         String
+  embedding           Unsupported("vector")?
+  embedding_json      Json?
+  model               String
+  created_at          DateTime               @default(now()) @db.Timestamptz(6)
+  knowledge_chunks    knowledge_chunks       @relation(fields: [chunk_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  knowledge_documents knowledge_documents    @relation(fields: [document_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model knowledge_chunks {
+  id                  String                @id
+  document_id         String
+  chunk_index         Int
+  content             String
+  metadata            Json                  @default("{}")
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  document_embeddings document_embeddings[]
+  knowledge_documents knowledge_documents   @relation(fields: [document_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([document_id, chunk_index], map: "idx_knowledge_chunks_doc")
+}
+
+/// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
+model knowledge_documents {
+  id                  String                @id
+  title               String
+  category            String
+  source_type         String                @default("official_doc")
+  content             String
+  is_approved         Boolean               @default(true)
+  created_by          String?
+  created_at          DateTime              @default(now()) @db.Timestamptz(6)
+  updated_at          DateTime              @default(now()) @db.Timestamptz(6)
+  document_embeddings document_embeddings[]
+  knowledge_chunks    knowledge_chunks[]
+}

@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="100%" height="100%" style="background:#090d16; font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="candidateGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="serverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <linearGradient id="rzpGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#082f49" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="escrowGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b0764" />
+      <stop offset="100%" stop-color="#6b21a8" />
+    </linearGradient>
+    <linearGradient id="successGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="bankGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Arrow Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+
+    <!-- Filter for Shadow -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="980" fill="url(#bgGrad)" />
+
+  <!-- Title & Subtitle Header -->
+  <g transform="translate(60, 50)">
+    <rect x="0" y="0" width="104" height="26" rx="6" fill="#2563eb" />
+    <text x="52" y="17" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">PAYMENT FLOW</text>
+    <text x="120" y="20" fill="#ffffff" font-size="22" font-weight="800">GoJobSync End-to-End Payment Gateway &amp; Settlement Architecture</text>
+    <text x="120" y="42" fill="#94a3b8" font-size="13">Candidate Purchases (₹49/₹99) • Employer Stalls (₹589+) • Razorpay Escrow • HMAC SHA-256 • T+1/T+2 Bank Settlement</text>
+  </g>
+
+  <!-- SECTION 1: CUSTOMERS / CLIENT LAYER -->
+  <g transform="translate(60, 130)">
+    <rect width="380" height="230" rx="14" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+    <text x="24" y="34" fill="#38bdf8" font-size="14" font-weight="700">1. Customer Checkout Layer</text>
+
+    <!-- Candidate Box -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="340" height="74" rx="10" fill="url(#candidateGrad)" stroke="#3b82f6" stroke-width="1.5" />
+      <text x="18" y="26" fill="#60a5fa" font-size="13" font-weight="700">👨‍🎓 Candidate / Jobseeker</text>
+      <text x="18" y="46" fill="#e2e8f0" font-size="12">Mega Job Fair Pass (₹99) • ATS Resume Score (₹49)</text>
+      <text x="18" y="62" fill="#94a3b8" font-size="11">AI Mock Interview (₹49 / ₹99)</text>
+    </g>
+
+    <!-- Employer Box -->
+    <g transform="translate(20, 136)" filter="url(#cardShadow)">
+      <rect width="340" height="74" rx="10" fill="url(#candidateGrad)" stroke="#3b82f6" stroke-width="1.5" />
+      <text x="18" y="26" fill="#60a5fa" font-size="13" font-weight="700">🏢 Corporate Employer / Company</text>
+      <text x="18" y="46" fill="#e2e8f0" font-size="12">Mega Job Fair Stall Pass (₹589) • Job Posting Packs</text>
+      <text x="18" y="62" fill="#94a3b8" font-size="11">Resdex Resume Unlocks (1, 3, 5-Pack)</text>
+    </g>
+  </g>
+
+  <!-- SECTION 2: GOJOBSYNC BACKEND API -->
+  <g transform="translate(500, 130)">
+    <rect width="400" height="230" rx="14" fill="#0f172a" stroke="#4338ca" stroke-width="1.5" />
+    <text x="24" y="34" fill="#818cf8" font-size="14" font-weight="700">2. GoJobSync Server (Next.js App Router)</text>
+
+    <!-- Order API -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="360" height="74" rx="10" fill="url(#serverGrad)" stroke="#6366f1" stroke-width="1.5" />
+      <text x="18" y="26" fill="#c7d2fe" font-size="12" font-weight="700">POST /api/{candidate|employer}/checkout/create-order</text>
+      <text x="18" y="46" fill="#e0e7ff" font-size="11">Calculates plan price, generates receipt ID</text>
+      <text x="18" y="62" fill="#a5b4fc" font-size="11">Calls Razorpay Orders API: orders.create()</text>
+    </g>
+
+    <!-- Verify API & HMAC -->
+    <g transform="translate(20, 136)" filter="url(#cardShadow)">
+      <rect width="360" height="74" rx="10" fill="url(#serverGrad)" stroke="#6366f1" stroke-width="1.5" />
+      <text x="18" y="26" fill="#c7d2fe" font-size="12" font-weight="700">POST /api/checkout/verify-payment &amp; Webhooks</text>
+      <text x="18" y="46" fill="#e0e7ff" font-size="11">crypto.createHmac('sha256', SECRET)</text>
+      <text x="18" y="62" fill="#a5b4fc" font-size="11">Authenticates signature matches order_id + payment_id</text>
+    </g>
+  </g>
+
+  <!-- SECTION 3: RAZORPAY GATEWAY MODAL -->
+  <g transform="translate(960, 130)">
+    <rect width="380" height="230" rx="14" fill="#0f172a" stroke="#0284c7" stroke-width="1.5" />
+    <text x="24" y="34" fill="#38bdf8" font-size="14" font-weight="700">3. Razorpay Payment Gateway</text>
+
+    <!-- Razorpay Checkout -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="340" height="74" rx="10" fill="url(#rzpGrad)" stroke="#0ea5e9" stroke-width="1.5" />
+      <text x="18" y="26" fill="#7dd3fc" font-size="12" font-weight="700">Razorpay Hosted Checkout Modal</text>
+      <text x="18" y="46" fill="#e0f2fe" font-size="11">UPI (GPay / PhonePe / Paytm / Cred)</text>
+      <text x="18" y="62" fill="#bae6fd" font-size="11">Debit/Credit Cards &amp; Netbanking (50+ Banks)</text>
+    </g>
+
+    <!-- Authorization Engine -->
+    <g transform="translate(20, 136)" filter="url(#cardShadow)">
+      <rect width="340" height="74" rx="10" fill="url(#rzpGrad)" stroke="#0ea5e9" stroke-width="1.5" />
+      <text x="18" y="26" fill="#7dd3fc" font-size="12" font-weight="700">Bank Network Authorization</text>
+      <text x="18" y="46" fill="#e0f2fe" font-size="11">NPCI / Visa / Mastercard / RuPay Switching</text>
+      <text x="18" y="62" fill="#bae6fd" font-size="11">Two-Factor OTP Verification with Issuing Bank</text>
+    </g>
+  </g>
+
+  <!-- CONNECTIONS ROW 1 -->
+  <!-- Client to API -->
+  <path d="M 440 205 L 500 205" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="470" y="195" fill="#38bdf8" font-size="10" text-anchor="middle">1. Pay</text>
+
+  <!-- API to RZP -->
+  <path d="M 900 170 L 960 170" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="930" y="160" fill="#38bdf8" font-size="10" text-anchor="middle">2. Order</text>
+
+  <!-- RZP to Verify API -->
+  <path d="M 960 220 L 900 220" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrow)" />
+  <text x="930" y="235" fill="#c084fc" font-size="10" text-anchor="middle">3. Callback</text>
+
+  <!-- SECTION 4: REAL-TIME SERVICE UNLOCK & POST-PAYMENT -->
+  <g transform="translate(60, 420)">
+    <rect width="420" height="240" rx="14" fill="#0f172a" stroke="#059669" stroke-width="1.5" />
+    <text x="24" y="34" fill="#34d399" font-size="14" font-weight="700">4. GoJobSync Real-Time Service Activation</text>
+
+    <!-- DB Update -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="380" height="52" rx="8" fill="url(#successGrad)" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="22" fill="#a7f3d0" font-size="12" font-weight="700">Database Record Update (Prisma ORM)</text>
+      <text x="16" y="40" fill="#ecfdf5" font-size="11">CandidateSubscription: ACTIVE • Employer: Credits Added</text>
+    </g>
+
+    <!-- GST Invoice -->
+    <g transform="translate(20, 110)" filter="url(#cardShadow)">
+      <rect width="380" height="52" rx="8" fill="url(#successGrad)" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="22" fill="#a7f3d0" font-size="12" font-weight="700">Official GST Tax Invoice Generation</text>
+      <text x="16" y="40" fill="#ecfdf5" font-size="11">CINV-2026-xxxx / INV-2026-xxxx with 18% GST calculation</text>
+    </g>
+
+    <!-- WhatsApp & Pass -->
+    <g transform="translate(20, 170)" filter="url(#cardShadow)">
+      <rect width="380" height="52" rx="8" fill="url(#successGrad)" stroke="#10b981" stroke-width="1.2" />
+      <text x="16" y="22" fill="#a7f3d0" font-size="12" font-weight="700">Instant WhatsApp &amp; Ticket QR Delivery</text>
+      <text x="16" y="40" fill="#ecfdf5" font-size="11">Sends official Entry QR Pass to Candidate / Stall Receipt to HR</text>
+    </g>
+  </g>
+
+  <!-- SECTION 5: RAZORPAY ESCROW & SETTLEMENT ENGINE -->
+  <g transform="translate(540, 420)">
+    <rect width="400" height="240" rx="14" fill="#0f172a" stroke="#7e22ce" stroke-width="1.5" />
+    <text x="24" y="34" fill="#c084fc" font-size="14" font-weight="700">5. Razorpay Escrow &amp; Fee Deduction</text>
+
+    <!-- Nodal Escrow -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="360" height="52" rx="8" fill="url(#escrowGrad)" stroke="#a855f7" stroke-width="1.2" />
+      <text x="16" y="22" fill="#e9d5ff" font-size="12" font-weight="700">Razorpay Nodal Escrow Account</text>
+      <text x="16" y="40" fill="#faf5ff" font-size="11">Holds 100% customer payment in RBI-compliant escrow</text>
+    </g>
+
+    <!-- Fee Deduction -->
+    <g transform="translate(20, 110)" filter="url(#cardShadow)">
+      <rect width="360" height="52" rx="8" fill="url(#escrowGrad)" stroke="#a855f7" stroke-width="1.2" />
+      <text x="16" y="22" fill="#e9d5ff" font-size="12" font-weight="700">Automated Fee Deduction</text>
+      <text x="16" y="40" fill="#faf5ff" font-size="11">~2.0% Razorpay Fee + 18% GST on Fee deducted automatically</text>
+    </g>
+
+    <!-- Settlement Batch -->
+    <g transform="translate(20, 170)" filter="url(#cardShadow)">
+      <rect width="360" height="52" rx="8" fill="url(#escrowGrad)" stroke="#a855f7" stroke-width="1.2" />
+      <text x="16" y="22" fill="#e9d5ff" font-size="12" font-weight="700">Settlement Batching Engine</text>
+      <text x="16" y="40" fill="#faf5ff" font-size="11">Aggregates all daily transactions for scheduled payout</text>
+    </g>
+  </g>
+
+  <!-- SECTION 6: SETTLEMENT DESTINATION -->
+  <g transform="translate(1000, 420)">
+    <rect width="340" height="240" rx="14" fill="#0f172a" stroke="#d97706" stroke-width="1.5" />
+    <text x="24" y="34" fill="#fbbf24" font-size="14" font-weight="700">6. Bank Settlement Destination</text>
+
+    <!-- Bank Current Account Box -->
+    <g transform="translate(20, 50)" filter="url(#cardShadow)">
+      <rect width="300" height="172" rx="10" fill="url(#bankGrad)" stroke="#f59e0b" stroke-width="1.5" />
+      <text x="20" y="30" fill="#fef3c7" font-size="14" font-weight="800">🏦 GoJobSync Current A/C</text>
+      <text x="20" y="52" fill="#ffffff" font-size="12" font-weight="600">HDFC / ICICI / SBI Bank Account</text>
+      <text x="20" y="80" fill="#fde68a" font-size="11" font-weight="700">SETTLEMENT TIMELINE:</text>
+      <text x="20" y="98" fill="#ffffff" font-size="12">• T+1 or T+2 Business Days</text>
+      <text x="20" y="118" fill="#ffffff" font-size="12">• Direct NEFT / RTGS Transfer</text>
+      <text x="20" y="138" fill="#ffffff" font-size="12">• Real-Time Bank UTR Reference</text>
+      <text x="20" y="156" fill="#fde68a" font-size="11">Net Realized Revenue Credited</text>
+    </g>
+  </g>
+
+  <!-- CONNECTIONS ROW 2 -->
+  <!-- Verify API to Service Activation -->
+  <path d="M 680 360 L 680 390 L 270 390 L 270 420" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)" />
+  <text x="475" y="384" fill="#34d399" font-size="11" text-anchor="middle" font-weight="600">Verified: Instant Unlock &amp; WhatsApp Ticket</text>
+
+  <!-- Razorpay to Escrow -->
+  <path d="M 1150 360 L 1150 390 L 740 390 L 740 420" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="945" y="384" fill="#c084fc" font-size="11" text-anchor="middle" font-weight="600">Capture Funds to Escrow</text>
+
+  <!-- Escrow to Bank Account -->
+  <path d="M 940 540 L 1000 540" fill="none" stroke="#fbbf24" stroke-width="2.5" marker-end="url(#arrowGold)" />
+  <text x="970" y="528" fill="#fbbf24" font-size="11" text-anchor="middle" font-weight="700">T+1 Payout</text>
+
+  <!-- BOTTOM SUMMARY TABLE / AUDIT CARD -->
+  <g transform="translate(60, 700)">
+    <rect width="1280" height="230" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.5" />
+    <text x="28" y="36" fill="#ffffff" font-size="15" font-weight="700">Project Review Matrix: Key Architectural Highlights for Project Manager</text>
+
+    <!-- Metric 1 -->
+    <g transform="translate(28, 55)">
+      <rect width="295" height="150" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="18" y="28" fill="#38bdf8" font-size="13" font-weight="700">🔒 Cryptographic Security</text>
+      <text x="18" y="52" fill="#94a3b8" font-size="12">Algorithm: <tspan fill="#f1f5f9" font-weight="600">HMAC-SHA256</tspan></text>
+      <text x="18" y="74" fill="#94a3b8" font-size="12">Secret: <tspan fill="#f1f5f9" font-weight="600">RAZORPAY_KEY_SECRET</tspan></text>
+      <text x="18" y="96" fill="#94a3b8" font-size="12">Protection: <tspan fill="#10b981" font-weight="600">Zero client tampering</tspan></text>
+      <text x="18" y="118" fill="#94a3b8" font-size="11">Server independently validates signature before database unlock.</text>
+    </g>
+
+    <!-- Metric 2 -->
+    <g transform="translate(343, 55)">
+      <rect width="295" height="150" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="18" y="28" fill="#a855f7" font-size="13" font-weight="700">⚡ Webhook Resiliency</text>
+      <text x="18" y="52" fill="#94a3b8" font-size="12">Event: <tspan fill="#f1f5f9" font-weight="600">payment.captured</tspan></text>
+      <text x="18" y="74" fill="#94a3b8" font-size="12">Endpoint: <tspan fill="#f1f5f9" font-weight="600">/api/webhooks/razorpay</tspan></text>
+      <text x="18" y="96" fill="#94a3b8" font-size="12">Failsafe: <tspan fill="#10b981" font-weight="600">Auto-Pass Generation</tspan></text>
+      <text x="18" y="118" fill="#94a3b8" font-size="11">If user closes tab post-OTP, webhook ensures pass is never lost.</text>
+    </g>
+
+    <!-- Metric 3 -->
+    <g transform="translate(658, 55)">
+      <rect width="295" height="150" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="18" y="28" fill="#10b981" font-size="13" font-weight="700">🧾 Automated GST Billing</text>
+      <text x="18" y="52" fill="#94a3b8" font-size="12">Candidate: <tspan fill="#f1f5f9" font-weight="600">CINV-2026-xxxx</tspan></text>
+      <text x="18" y="74" fill="#94a3b8" font-size="12">Corporate: <tspan fill="#f1f5f9" font-weight="600">INV-2026-xxxx</tspan></text>
+      <text x="18" y="96" fill="#94a3b8" font-size="12">Taxes: <tspan fill="#f1f5f9" font-weight="600">18% GST (CGST+SGST/IGST)</tspan></text>
+      <text x="18" y="118" fill="#94a3b8" font-size="11">Automated tax invoices compliant with Indian GST laws.</text>
+    </g>
+
+    <!-- Metric 4 -->
+    <g transform="translate(973, 55)">
+      <rect width="280" height="150" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1" />
+      <text x="18" y="28" fill="#fbbf24" font-size="13" font-weight="700">💰 Settlement &amp; Payout</text>
+      <text x="18" y="52" fill="#94a3b8" font-size="12">Cycle: <tspan fill="#f1f5f9" font-weight="600">T+1 / T+2 Business Days</tspan></text>
+      <text x="18" y="74" fill="#94a3b8" font-size="12">Fee: <tspan fill="#f1f5f9" font-weight="600">2% + 18% GST on Fee</tspan></text>
+      <text x="18" y="96" fill="#94a3b8" font-size="12">Mode: <tspan fill="#10b981" font-weight="600">Automated NEFT / RTGS</tspan></text>
+      <text x="18" y="118" fill="#94a3b8" font-size="11">Funds settle directly to company bank account with UTR.</text>
+    </g>
+  </g>
+</svg>
