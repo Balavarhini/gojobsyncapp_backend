@@ -6,7 +6,7 @@ import {
 } from '@/lib/emailTemplate';
 import { escapeHtml, sendEmailWithSesFallback } from '@/lib/mail';
 
-export type OtpPurpose = '2fa_setup' | '2fa_login' | 'change_email' | 'email_verification';
+export type OtpPurpose = '2fa_setup' | '2fa_login' | 'change_email' | 'email_verification' | 'password_reset';
 
 const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const RESEND_COOLDOWN_MS = 60 * 1000; // 60 seconds
